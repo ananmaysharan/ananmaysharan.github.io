@@ -6,7 +6,7 @@
     let { showSettings = false } = $props();
 </script>
 
-<div class="recordings" class:three-recordings={showSettings}>
+<div class="recordings">
     <div class="device"><PhoneVideo /></div>
     {#if showSettings}
         <div class="device"><PhoneVideo src={settings} label="Doji settings demo" /></div>
@@ -16,20 +16,15 @@
 
 <style>
     .recordings {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        justify-content: space-between;
         gap: 24px;
-        width: min(100%, 640px, calc(65svh * 884 / 914 + 24px));
-        margin-inline: var(--recordings-margin-inline, auto);
-    }
-
-    .three-recordings {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        width: min(100%, 960px, calc(65svh * 1326 / 914 + 48px));
     }
 
     .device {
+        flex: 1;
         min-width: 0;
+        max-width: min(304px, calc(65svh * 442 / 914));
         aspect-ratio: 442 / 914;
     }
 </style>

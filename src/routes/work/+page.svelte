@@ -6,13 +6,10 @@
     import { getWorkFilter } from "#lib/workFilters.ts";
     import ella from "#lib/assets/work/ella.mp4";
     import ellaPoster from "#lib/assets/work/ella.webp";
-    import mms from "#lib/assets/work/mms.webp";
     import ocean from "#lib/assets/work/ocean-records/year_view.webm";
     import { description as dojiDescription } from "./doji/overview.ts";
     import { description as ellaDescription } from "./ella/overview.ts";
     import { description as oceanDescription, previewVideos } from "./ocean-records/overview.ts";
-    import pollution from "#lib/assets/work/pollution.webp";
-    import zinezone from "#lib/assets/work/zinezone.webm";
     import harvard from "#lib/assets/work/harvard.webp";
 
     const projects = [
@@ -55,33 +52,6 @@
             img: harvard,
             url: "/work/harvard-libraries",
             categories: ['product'],
-        },
-        {
-            title: "Measuring Main Streets",
-            description: "Mapping every main street in Canada",
-            year: "2024",
-            tags: ["Design", "Development", "Research"],
-            img: mms,
-            url: "/work/measuring-main-streets",
-            categories: ['product', 'brand', 'data-viz'],
-        },
-        {
-            title: "Chemical Valley Pollution Map",
-            description: "Visualizing 10 years of pollution in Ontario's Chemical Valley",
-            year: "2023",
-            tags: ["Mapping", "Development"],
-            img: pollution,
-            url: "/work/chemical-valley-pollution-map",
-            categories: ['data-viz'],
-        },
-        {
-            title: "Zine Zone",
-            description: "in collaboration with Callia Silverton",
-            year: "2024",
-            tags: ["Personal", "Development"],
-            img: zinezone,
-            url: "/work/zine-zone",
-            categories: ['brand'],
         },
     ];
 

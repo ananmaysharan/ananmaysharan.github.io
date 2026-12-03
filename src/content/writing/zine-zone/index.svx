@@ -1,0 +1,18 @@
+---
+title: Zine Zone
+date: "2024-01-01"
+description: A photo zine that Callia Silverton and I made about our last two years of university in Toronto.
+---
+
+<script>
+    import preview from './zinezone.webm';
+    import photos from './zinezone.webp';
+</script>
+
+My friend [Callia Silverton](https://www.calliasilvertonfineart.ca/) and I wanted to document life in Toronto during our last two years of university. We made *Zine Zone* from iPhone photos taken between 2021 and 2023.
+
+<video src={preview} controls muted playsinline preload="metadata" width="1900" height="1080" aria-label="A preview of Zine Zone"></video>
+
+The printed zine has 85 photographs. Here are a few of them. You can [read the full zine on the Internet Archive](https://archive.org/details/zinezone_internetarchive/).
+
+<img src={photos} width="1074" height="1178" alt="A selection of Toronto photographs from Zine Zone" />
