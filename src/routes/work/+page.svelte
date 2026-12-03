@@ -4,10 +4,13 @@
     import Card from "#lib/components/Card.svelte";
     import { workView } from "#lib/workViewMode.svelte.js";
     import { getWorkFilter } from "#lib/workFilters.ts";
+    import ella from "#lib/assets/work/ella.mp4";
+    import ellaPoster from "#lib/assets/work/ella.webp";
     import mms from "#lib/assets/work/mms.webp";
     import ocean from "#lib/assets/work/ocean-records/year_view.webm";
-    import oceanGlobal from "#lib/assets/work/ocean-records/global.webm";
-    import oceanMonth from "#lib/assets/work/ocean-records/month_view.webm";
+    import { description as dojiDescription } from "./doji/overview.ts";
+    import { description as ellaDescription } from "./ella/overview.ts";
+    import { description as oceanDescription, previewVideos } from "./ocean-records/overview.ts";
     import pollution from "#lib/assets/work/pollution.webp";
     import zinezone from "#lib/assets/work/zinezone.webm";
     import harvard from "#lib/assets/work/harvard.webp";
@@ -17,21 +20,32 @@
             title: "Doji",
             accessibleLabel: "Doji",
             phoneVideo: true,
-            description: "Doji is an AI-powered social shopping app. I designed and shipped profile and look sharing features, a redesigned settings page and worked on the Doji iOS extension.",
+            description: dojiDescription,
+            year: "2026",
             tags: [],
             img: null,
-            url: null,
+            url: "/work/doji",
             categories: ['product'],
         },
         {
             title: "Ocean Records",
-            description: "Data visualization project using Google DeepMind's Perch machine learning model to detect conflict between marine and human sounds in California's Monterey Bay.",
+            description: oceanDescription,
             year: "2025",
             tags: ["Design", "Development", "Research"],
             img: ocean,
-            videoSources: [oceanGlobal, ocean, oceanMonth],
+            videoSources: previewVideos,
             url: "/work/ocean-records",
             categories: ['data-viz'],
+        },
+        {
+            title: "Ella",
+            description: ellaDescription,
+            year: "2026",
+            tags: ["Brand"],
+            img: ella,
+            poster: ellaPoster,
+            url: "/work/ella",
+            categories: ['brand'],
         },
         {
             title: "Harvard Libraries",

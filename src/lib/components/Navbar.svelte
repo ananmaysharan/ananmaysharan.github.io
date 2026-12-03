@@ -28,7 +28,7 @@
         <Logo />
     </div>
 
-    <nav aria-label="Main navigation" class="w-min shrink-0 lg:w-full lg:max-w-120 lg:mx-auto">
+    <nav aria-label="Main navigation" class="w-min shrink-0 lg:w-full lg:max-w-(--main-nav-width) lg:mx-auto">
         <ul class="flex w-max justify-start list-none m-0 p-0">
             {#each tabs as tab, index}
                 {@const href = resolve(tab.href)}

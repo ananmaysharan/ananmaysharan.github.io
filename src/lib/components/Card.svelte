@@ -7,6 +7,7 @@
         accessibleLabel?: string;
         phoneVideo?: boolean;
         videoSources?: string[];
+        poster?: string;
         tags: any;
         year?: string;
         img: any;
@@ -20,6 +21,7 @@
         accessibleLabel,
         phoneVideo = false,
         videoSources = [],
+        poster,
         tags,
         year = '',
         img,
@@ -28,7 +30,7 @@
         variant = 'grid'
     }: Props = $props();
 
-    let isVideo = $derived(img && (img.endsWith('.webm') || img.endsWith('.mp4') || img.endsWith('.mov')));
+    let isVideo = $derived(typeof img === 'string' && /\.(webm|mp4|mov)(?:[?#]|$)/i.test(img));
     let isComingSoon = $derived(url === '/work');
 
     let mouseX = $state(0);
@@ -68,8 +70,10 @@
         class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:grid-cols-[calc(50%-17rem)_minmax(0,1fr)] md:gap-8 border-t border-border pt-6 items-start no-underline text-primary focus-visible:outline focus-visible:outline-offset-4"
     >
         <div class="min-w-0 text-left font-serif text-base leading-6">
-            <h3 class="m-0 font-serif font-normal italic">{title}</h3>
-            <p class="m-0 text-primary">{year}</p>
+            <div class="flex items-baseline justify-between gap-4">
+                <h3 class="m-0 min-w-0 font-serif font-normal italic">{title}</h3>
+                {#if year}<p class="m-0 shrink-0 text-primary">{year}</p>{/if}
+            </div>
             <p class="mt-4 text-text-muted">{description}</p>
         </div>
         <div class="min-w-0">
@@ -80,7 +84,7 @@
             {:else if !img}
                 <div class="w-full aspect-1920/1000" aria-hidden="true"></div>
             {:else if isVideo}
-                <video src={img} aria-label={title} class="block w-full h-auto" autoplay loop muted playsinline></video>
+                <video src={img} {poster} aria-label={title} class="block w-full h-auto" autoplay loop muted playsinline></video>
             {:else}
                 <img src={img} alt={title} class="block w-full h-auto" loading="lazy" />
             {/if}
@@ -109,12 +113,12 @@
             {:else if videoSources.length}
                 <VideoPlaylist sources={videoSources} label={title} class="w-full h-full object-cover" />
             {:else if isVideo}
-                <video src={img} class="w-full h-full object-cover" autoplay loop muted playsinline></video>
+                <video src={img} {poster} class="w-full h-full object-cover" autoplay loop muted playsinline></video>
             {:else if img}
                 <img src={img} alt="img" class="w-full h-full object-cover"/>
             {/if}
         </div>
-        <h3 class="m-0 font-serif font-normal shrink-0 min-w-40 sm:min-w-60 md:min-w-80">{title}</h3>
+        <h3 class="m-0 font-serif font-normal italic shrink-0 min-w-40 sm:min-w-60 md:min-w-80">{title}</h3>
         <p class="text-gray-400 m-0 text-sm truncate flex-1 min-w-0 hidden sm:block">{description}</p>
         <p class="m-0 shrink-0 text-gray-400 text-sm ml-auto">{year}</p>
     </a>
@@ -142,14 +146,14 @@
         {:else if videoSources.length}
             <VideoPlaylist sources={videoSources} label={title} class="w-full h-full object-cover" />
         {:else if isVideo}
-            <video src={img} class="w-full h-full object-cover" autoplay loop muted playsinline></video>
+            <video src={img} {poster} class="w-full h-full object-cover" autoplay loop muted playsinline></video>
         {:else if img}
             <img src={img} alt="img" class="w-full h-full object-cover"/>
         {/if}
     </div>
     <div class="flex flex-row p-4 items-center justify-between border-t border-border">
         <div class="flex flex-col gap-2">
-        <h3 class="m-0 font-serif font-normal">{title}</h3>
+        <h3 class="m-0 font-serif font-normal italic">{title}</h3>
         <p class="text-text-muted m-0">{description}</p>
         </div>
         <p>{year}</p>

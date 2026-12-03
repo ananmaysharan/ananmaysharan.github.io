@@ -20,7 +20,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
         width: min(100%, 640px, calc(65svh * 884 / 914 + 24px));
-        margin-inline: auto;
+        margin-inline: var(--recordings-margin-inline, auto);
     }
 
     .three-recordings {

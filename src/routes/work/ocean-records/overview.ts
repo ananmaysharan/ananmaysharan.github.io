@@ -1,0 +1,18 @@
+import globe from '#lib/assets/work/ocean-records/global.webm';
+import yearView from '#lib/assets/work/ocean-records/year_view.webm';
+import monthView from '#lib/assets/work/ocean-records/month_view.webm';
+
+export const previewVideos = [globe, yearView, monthView];
+
+export const description = "Data visualization project using Google DeepMind's Perch machine learning model to detect conflict between marine and human sounds in California's Monterey Bay.";
+
+export const overview = {
+    title: 'Ocean Records',
+    credits: [
+        { label: 'Scope', values: ['Design', 'Web Development'] },
+        { label: 'Timeline', values: ['September 2025 - October 2025'] },
+        { label: 'Collaborators', values: ['Neha Sajja'] }
+    ],
+    link: 'http://ocean-records.vercel.app/',
+    githubLink: 'https://github.com/ananmaysharan/ocean-records'
+};

@@ -2,10 +2,34 @@
 @plugin "@tailwindcss/typography";
 
 :root {
+  --main-nav-width: 30rem;
+  --case-info-width: calc(50% - var(--main-nav-width) / 2 - 2rem);
+  --home-copy-width: 28rem;
   --body-font-size: 1.0625rem;
   --body-line-height: 1.55;
   --body-paragraph-space: 1.25em;
   --body-color: #353534;
+}
+
+.case-study {
+    display: grid;
+    align-items: start;
+    gap: 1rem;
+    padding: 2rem 1.5rem 3rem;
+}
+.case-intro { display: grid; gap: 1rem; padding-top: 1.5rem; }
+.case-intro h2 { font-size: 1.5rem; line-height: 1.2; text-wrap: balance; }
+.case-intro p { font-size: var(--body-font-size); line-height: var(--body-line-height); color: var(--body-color); }
+@media (min-width: 48rem) {
+    .case-study { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .case-body { grid-column: 2; }
+}
+@media (min-width: 64rem) {
+    /* Start the story at the left edge of the centered navigation. */
+    .case-study {
+        grid-template-columns: var(--case-info-width) minmax(0, 3fr) minmax(0, 1fr);
+        column-gap: 2rem;
+    }
 }
 
 /* Native underlines match the reference menu and follow each font's metrics. */

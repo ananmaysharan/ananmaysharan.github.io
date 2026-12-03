@@ -18,7 +18,7 @@
 
 <style>
     .home-copy {
-        max-width: 28rem;
+        max-width: var(--home-copy-width);
         font-size: var(--body-font-size);
         line-height: var(--body-line-height);
         gap: var(--body-paragraph-space);

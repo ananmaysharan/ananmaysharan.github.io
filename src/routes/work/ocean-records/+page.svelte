@@ -1,5 +1,8 @@
 <script>
-    import ocean from "#lib/assets/work/ocean.webp";
+    import { browser, dev } from '$app/env';
+    import CaseStudyHeader from '#lib/components/CaseStudyHeader.svelte';
+    import VideoPlaylist from '#lib/components/VideoPlaylist.svelte';
+    import { description, overview, previewVideos } from './overview.ts';
     import global from "#lib/assets/work/ocean-records/global.webm";
     import year from "#lib/assets/work/ocean-records/year_view.webm";
     import month from "#lib/assets/work/ocean-records/month_view.webm";
@@ -27,37 +30,21 @@
     import fish from "#lib/assets/work/ocean-records/fish.webp";
 
 
-    import Overview from "#lib/components/Overview.svelte";
     import Insight from "#lib/components/Insight.svelte";
 
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col md:max-w-200">
-        <Overview
-            title="Ocean Records"
-            link="http://ocean-records.vercel.app/"
-            img={ocean}
-            roles={["Designer", "Web Developer"]}
-            timeline={["September 2025 - October 2025"]}
-            technologies={["SvelteKit", "Tailwind", "Mapbox", "GSAP"]}
-            skills={[
-                "Design Research",
-                "Data Visualization",
-                "Web Development",
-            ]}
-            showGithub={true}
-            githubLink="https://github.com/ananmaysharan/ocean-records"
-        />
-
+<article class="case-study" aria-labelledby="project-title">
+    <CaseStudyHeader title={overview.title} {description} credits={overview.credits} link={overview.link}>
+        <VideoPlaylist sources={previewVideos} label={overview.title} class="block w-full h-auto" />
+    </CaseStudyHeader>
+    <div class="case-body prose w-full min-w-0 max-w-none">
         <section id="overview">
+            <div class="case-intro not-prose">
+                <h2>How can we convey the acoustic conflict between human activity and marine life in Monterey Bay, California?</h2>
+                <p>We used the NOAA data in conjunction with Google DeepMind's machine learning model, Perch 2.0, that can accurately classify different whale species and human-made sounds from underwater acoustic recordings.</p>
+            </div>
             <h3>Overview</h3>
-
-            <!-- <h4>Problem</h4> -->
-            <h2>
-                How can we convey the acoustic conflict between human activity
-                and marine life in Monterey Bay, California?
-            </h2>
             <div class="flex flex-col gap-4">
             <Insight text="Ship strikes, which are collisions between vessels and
                     marine animals, are the leading cause of whale deaths
@@ -84,12 +71,6 @@
                 36 species of marine mammals and one of the busiest shipping
                 lanes in the world, with over 800,000 gross tons of cargo
                 passing through annually.
-            </p>
-            <p>
-                We used the NOAA data in conjunction with Google DeepMind's
-                machine learning model, Perch 2.0, that can accurately classify
-                different whale species and human-made sounds from underwater
-                acoustic recordings.
             </p>
             <p>
                 Our interactive web-based data visualization, Ocean Records,
@@ -321,5 +302,11 @@
         <!-- <div id="solution" class="splash">
             <img src={mms} alt="mms-splash" />
         </div> -->
-    </section>
-</div>
+    </div>
+</article>
+
+{#if browser && dev}
+    {#await import('./agentation.ts') then { mountAgentation }}
+        <div {@attach mountAgentation}></div>
+    {/await}
+{/if}
