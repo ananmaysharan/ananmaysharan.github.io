@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { onMount } from 'svelte';
     import CaseStudyHeader from '#lib/components/CaseStudyHeader.svelte';
     import video from '#lib/assets/work/ella.mp4';
@@ -13,7 +13,7 @@
     ];
     onMount(() => { void import('img-comparison-slider'); });
 
-    function syncScroll({ currentTarget: viewport }) {
+    function syncScroll({ currentTarget: viewport }: Event & { currentTarget: HTMLDivElement }) {
         const distance = viewport.scrollHeight - viewport.clientHeight;
         viewport.style.setProperty('--page-position', distance > 0 ? `${100 * viewport.scrollTop / distance}%` : '0%');
     }
@@ -31,6 +31,7 @@
                 <a href={before} aria-label="Open the full original landing page screenshot">Before</a>
                 <a href={after} aria-label="Open the full redesigned landing page screenshot">After</a>
             </figcaption>
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex (The scrollable comparison needs keyboard focus for vertical scrolling.) -->
             <div class="viewport" role="region" aria-label="Full landing page comparison" tabindex="0" onscroll={syncScroll}>
                 <div class="page-track">
                     <img-comparison-slider aria-label="Compare the original and redesigned Ella landing pages" class="block w-full">

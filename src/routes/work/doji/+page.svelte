@@ -35,7 +35,7 @@
 
 <article aria-labelledby="project-title" class="case-study">
     <CaseStudyHeader title="Doji" {description} {credits} link="https://doji.com/">
-        <DojiVideos showSettings />
+        <DojiVideos showSettings --recordings-margin-inline="0" />
     </CaseStudyHeader>
     <div class="case-body w-full min-w-0 flex flex-col gap-16">
         {#each projects as project}
