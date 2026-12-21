@@ -1,21 +1,21 @@
 <script>
     import mms from "#lib/assets/work/mms.webp";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
 
+    const credits = [
+        { label: 'Role', values: ["Web Developer", "Data Analyst"] },
+        { label: 'Timeline', values: ["September 2023 — July 2025"] },
+        { label: 'Skills', values: ["Full Stack Development", "Web Design", "Data Visualization", "GIS"] },
+        { label: 'Technologies', values: ["SvelteKit", "Mapbox", "Supabase", "D3"] },
+    ];
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
-        <Overview  
-            title="Measuring Main Streets"
-            link="https://measuring-main-streets.vercel.app/"
-            img={mms}
-            roles={["Web Developer", "Data Analyst"]}
-            timeline={["September 2023 — July 2025"]}
-            technologies={["SvelteKit", "Mapbox", "Supabase", "D3"]}
-            skills={["Full Stack Development", "Web Design", "Data Visualization", "GIS"]}
-        />
+<WorkProjectHeader title="Measuring Main Streets" year="2023–2025" href="https://measuring-main-streets.vercel.app/" {credits}>
+    <img src={mms} alt="Measuring Main Streets preview" class="block w-full h-auto" />
+</WorkProjectHeader>
 
+<div class="flex flex-col items-center">
+    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
         <section id="overview">
             <h2>Overview</h2>
 

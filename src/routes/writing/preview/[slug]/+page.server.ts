@@ -13,5 +13,5 @@ export const load: PageServerLoad = async ({ params }) => {
     const loadMetadata = drafts[path];
     if (!loadMetadata) error(404, 'Draft not found');
     const post = parsePost(path, await loadMetadata());
-    return { post, title: `${post.title} — Draft preview` };
+    return { post, title: `${post.title} · Draft preview` };
 };

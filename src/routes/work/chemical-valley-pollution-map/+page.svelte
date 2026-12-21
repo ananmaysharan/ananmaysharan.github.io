@@ -2,22 +2,22 @@
     import pollution from "#lib/assets/work/splash/pollution-splash.webp";
     import chemical1 from "#lib/assets/work/chemical_1.jpg";
     import chemical2 from "#lib/assets/work/chemical_2.jpg";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
 
+    const credits = [
+        { label: 'Role', values: ["Research Assistant", "Web Developer"] },
+        { label: 'Timeline', values: ["2023"] },
+        { label: 'Skills', values: ["Web Development", "GIS", "Data Cleaning"] },
+        { label: 'Technologies', values: ["Mapbox", "HTML", "CSS", "Javascript"] },
+    ];
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
-        <Overview  
-            title="Chemical Valley Pollution Notification Map"
-            link="https://www.landandrefinery.org/projects/pollution-notification-map"
-            img={pollution}
-            roles={["Research Assistant", "Web Developer"]}
-            timeline={["2023"]}
-            technologies={["Mapbox", "HTML", "CSS", "Javascript"]}
-            skills={["Web Development", "GIS", "Data Cleaning"]}
-        />
+<WorkProjectHeader title="Chemical Valley Pollution Notification Map" year="2023" href="https://www.landandrefinery.org/projects/pollution-notification-map" {credits}>
+    <img src={pollution} alt="Chemical Valley Pollution Notification Map preview" class="block w-full h-auto" />
+</WorkProjectHeader>
 
+<div class="flex flex-col items-center">
+    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
         <section id="overview">
             <h2>Overview</h2>
 

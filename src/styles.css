@@ -15,7 +15,6 @@
     display: grid;
     align-items: start;
     gap: 1rem;
-    padding: 2rem 1.5rem 3rem;
 }
 .case-intro { display: grid; gap: 1rem; padding-top: 1.5rem; }
 .case-intro h2 { font-size: 1.5rem; line-height: 1.2; text-wrap: balance; }
@@ -82,6 +81,11 @@ a, .hover-card-trigger, .coursework-link, [data-animated-word] {
 }
 
 @utility prose {
+  font-size: var(--text-base);
+  /* Keep project headings independent of the prose body size. */
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+
   img {
     margin-top: 0;
     margin-bottom: 0;
@@ -93,6 +97,7 @@ a, .hover-card-trigger, .coursework-link, [data-animated-word] {
 }
 
 @theme {
+  --text-base: 0.875rem;
   --color-primary: #08090a;
   --color-border: #eee;
   --color-text-muted: rgba(0, 0, 0, 0.6);
@@ -154,6 +159,7 @@ p, ul {
 }
 
 body {
+  font-size: var(--text-base);
   font-family: var(--font-serif);
   background-color: var(--color-bg);
   margin: 0;

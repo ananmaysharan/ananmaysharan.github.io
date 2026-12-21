@@ -12,7 +12,7 @@
     const items = $derived(workFilters.map(filter => ({
         label: filter.label,
         href: resolve('/work') + (filter.value === 'all' ? '' : `?filter=${filter.value}`),
-        current: selected === filter.value,
+        current: page.route.id === '/work' && selected === filter.value,
     })));
 </script>
 

@@ -1,23 +1,15 @@
 <script>
     import drake from "#lib/assets/work/drake.webp";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
 
 </script>
 
-<div class="flex flex-col items-center px-8">
+<WorkProjectHeader title="Drake Time" year="2025" href="https://drake-time.vercel.app/">
+    <img src={drake} alt="Drake Time preview" class="block w-full h-auto" />
+</WorkProjectHeader>
+
+<div class="flex flex-col items-center">
     <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
-        <Overview  
-            title="Drake Time"
-            link="https://drake-time.vercel.app/"
-            img={drake}
-            showInfo={false}
-            roles={[]}
-            timeline={["2025"]}
-            technologies={["HTML", "CSS", "Javascript"]}
-            skills={["Web Development", "Product Design", "Creative Coding"]}
-
-        />
-
         <section id="overview">
             <h2>Overview</h2>
 

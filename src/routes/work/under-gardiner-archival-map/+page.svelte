@@ -1,21 +1,21 @@
 <script>
     import gardiner from "#lib/assets/work/splash/under-gardiner-splash.webp";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
 
+    const credits = [
+        { label: 'Role', values: ["Web Developer", "Data Analyst"] },
+        { label: 'Timeline', values: ["2023"] },
+        { label: 'Skills', values: ["Web Development", "GIS", "Data Collection", "Archival Research"] },
+        { label: 'Technologies', values: ["Mapbox", "HTML", "CSS", "Javascript"] },
+    ];
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
-        <Overview  
-            title="Under Gardiner Archival Map"
-            link="https://thebentway.github.io/gardinerwebmap/"
-            img={gardiner}
-            roles={["Web Developer", "Data Analyst"]}
-            timeline={["2023"]}
-            technologies={["Mapbox", "HTML", "CSS", "Javascript"]}
-            skills={["Web Development", "GIS", "Data Collection", "Archival Research"]}
-        />
+<WorkProjectHeader title="Under Gardiner Archival Map" year="2023" href="https://thebentway.github.io/gardinerwebmap/" {credits}>
+    <img src={gardiner} alt="Under Gardiner Archival Map preview" class="block w-full h-auto" />
+</WorkProjectHeader>
 
+<div class="flex flex-col items-center">
+    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
         <section id="overview">
             <h2>Overview</h2>
 

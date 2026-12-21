@@ -3,26 +3,27 @@
     import nutmeg from "#lib/assets/work/splash/nutmeg-splash.webp";
     import nutmegOld from "#lib/assets/work/nutmeg/nutmeg_old.webp";
     import nutmegNew from "#lib/assets/work/nutmeg/nutmeg_new.webp";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
 
 
     onMount(async () => {
         await import("img-comparison-slider");
     });
+
+    const credits = [
+        { label: 'Role', values: ["Web Developer"] },
+        { label: 'Timeline', values: ["2025"] },
+        { label: 'Skills', values: ["Web Development", "Web Design"] },
+        { label: 'Technologies', values: ["WordPress"] },
+    ];
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
-        <Overview
-            title="Nutmeg Soccer"
-            link="https://nutmegsoccer.org"
-            img={nutmeg}
-            roles={["Web Developer"]}
-            timeline={["2025"]}
-            technologies={["WordPress"]}
-            skills={["Web Development", "Web Design"]}
-        />
+<WorkProjectHeader title="Nutmeg Soccer" year="2025" href="https://nutmegsoccer.org" {credits}>
+    <img src={nutmeg} alt="Nutmeg Soccer preview" class="block w-full h-auto" />
+</WorkProjectHeader>
 
+<div class="flex flex-col items-center">
+    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
         <section id="overview">
             <h2>Overview</h2>
 

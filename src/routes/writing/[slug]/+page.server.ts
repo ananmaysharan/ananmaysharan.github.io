@@ -9,5 +9,5 @@ export const prerender = getPosts().length > 0;
 export const load: PageServerLoad = ({ params }) => {
     const post = getPost(params.slug);
     if (!post) error(404, 'Writing not found');
-    return { post, title: `${post.title} · Ananmay Sharan` };
+    return { post, title: post.title };
 };

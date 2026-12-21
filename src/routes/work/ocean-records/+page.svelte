@@ -1,8 +1,8 @@
 <script>
     import { browser, dev } from '$app/env';
-    import CaseStudyHeader from '#lib/components/CaseStudyHeader.svelte';
+    import WorkProjectHeader from '#lib/components/WorkProjectHeader.svelte';
     import VideoPlaylist from '#lib/components/VideoPlaylist.svelte';
-    import { description, overview, previewVideos } from './overview.ts';
+    import { description, overview, previewVideos, year as projectYear } from './overview.ts';
     import global from "#lib/assets/work/ocean-records/global.webm";
     import year from "#lib/assets/work/ocean-records/year_view.webm";
     import month from "#lib/assets/work/ocean-records/month_view.webm";
@@ -35,9 +35,9 @@
 </script>
 
 <article class="case-study" aria-labelledby="project-title">
-    <CaseStudyHeader title={overview.title} {description} credits={overview.credits} link={overview.link}>
-        <VideoPlaylist sources={previewVideos} label={overview.title} class="block w-full h-auto" />
-    </CaseStudyHeader>
+    <WorkProjectHeader year={projectYear} title={overview.title} {description} credits={overview.credits} href={overview.link}>
+        <VideoPlaylist sources={previewVideos} label={overview.title} class="block w-full h-auto aspect-24/13" />
+    </WorkProjectHeader>
     <div class="case-body prose w-full min-w-0 max-w-none">
         <section id="overview">
             <div class="case-intro not-prose">
@@ -160,11 +160,11 @@
             <div class="grid grid-cols-1 gap-4 my-4 md:grid-cols-2">
             <div>
                 <img class="border border-border w-full"src={figma} alt="figma board" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Overview of our Figma file across the 6 week period</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Overview of our Figma file across the 6 week period</p>
             </div>
             <div>
                 <img class="border p-0 border-border w-full" src={perch} alt="perch call" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Talking to Google DeepMind scientists</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Talking to Google DeepMind scientists</p>
             </div>
             </div>
             <h4>Understanding Sound and Precedents</h4>
@@ -193,32 +193,32 @@
             <p>This approach allowed us to compute over 10 days worth of recordings at a detailed level for use in the Day view of our visualization.</p>
             <div>
                 <img class="border border-border w-full" style="padding:1em" src={agile} alt="agile modeling workflow" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Agile modeling workflow</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Agile modeling workflow</p>
             </div>
             <div>
                 <img class="border border-border w-full" style="padding:1em" src={perch1} alt="perch model output" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Outputs from training classifiers</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Outputs from training classifiers</p>
             </div>
             <h4>Refining Approach & Rapid Prototyping</h4>
             <p>Driven by this insight, we focused our efforts on conceptualizing ways to visualize these patterns effectively at a variety of timescales, both through hand-sketching and rapid prototyping in code.</p>
                         <div class="grid grid-cols-1 gap-4 my-4 md:grid-cols-2">
             <div>
                 <img class="border border-border w-full" src={sketch1} alt="sketch 1" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Global View sketch</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Global View sketch</p>
             </div>
             <div>
                 <img class="border border-border w-full" src={sketch2} alt="sketch 2" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Day View sketch</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Day View sketch</p>
             </div>
             </div>
             <div class="grid grid-cols-1 gap-4 my-4 md:grid-cols-2">
             <div>
                 <img class="border border-border w-full" src={python} alt="python" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Visualizing detection data using Python and matplotlib</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Visualizing detection data using Python and matplotlib</p>
             </div>
             <div>
                 <img class="border border-border w-full" style="padding-bottom:5px;"src={web} alt="web prototype" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Prototyping visualizations using SvelteKit and D3.js</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Prototyping visualizations using SvelteKit and D3.js</p>
             </div>
             </div>
             <p>While we continued to iterate based on feedback from domain experts and our peers, we defined 3 key goals for our final visualization:</p>
@@ -253,16 +253,16 @@
 
                 <div>
                     <img class="border border-border w-full" src={payne} alt="payne" />
-                    <p class="text-[0.9em] text-text-secondary mt-2">Songs of Humpback Whales (1971), Roger Payne & Scott McVay</p>
+                    <p class="text-[0.9rem] text-text-secondary mt-2">Songs of Humpback Whales (1971), Roger Payne & Scott McVay</p>
                 </div>  
             <div class="grid grid-cols-1 gap-4 my-4 md:grid-cols-2">
                 <div>
                     <img class="border border-border w-full" src={songs} alt="songs" />
-                    <p class="text-[0.9em] text-text-secondary mt-2">Songs of the Humpback Whale (1970) album cover</p>
+                    <p class="text-[0.9rem] text-text-secondary mt-2">Songs of the Humpback Whale (1970) album cover</p>
                 </div>
                 <div>
                     <img class="border border-border w-full" src={krill} alt="krill illustration" />
-                    <p class="text-[0.9em] text-text-secondary mt-2">Multicolored krill found in the Pacific Ocean</p>
+                    <p class="text-[0.9rem] text-text-secondary mt-2">Multicolored krill found in the Pacific Ocean</p>
                 </div>
             </div>
             <h4>Identity</h4>
@@ -270,17 +270,17 @@
             <div class="grid grid-cols-1 gap-4 my-4 md:grid-cols-2">
             <div>
                 <img class="border border-border w-full" style="padding:1.5em 0 1.5em 0; background-color:#07233f;"src={palette} alt="color palette" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Colors</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Colors</p>
             </div>
             <div>
                 <img class="border border-border w-full" src={fonts} alt="fonts" />
-                <p class="text-[0.9em] text-text-secondary mt-2">Fonts</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Fonts</p>
 
             </div>
             </div>
             <div>
                 <iframe width='100%' height='400px' src="https://api.mapbox.com/styles/v1/ananmay/cmi5oq8jm003u01rr9dxd50sa.html?title=false&access_token=pk.eyJ1IjoiYW5hbm1heSIsImEiOiJjbDk0azNmY3oxa203M3huMzhyZndlZDRoIn0.1L-fBYplQMuwz0LGctNeiA&zoomwheel=false#0.57/73.3/-76" title="Ocean Records Portfolio" style="border:none;"></iframe>
-                <p class="text-[0.9em] text-text-secondary mt-2">Custom Mapbox style</p>
+                <p class="text-[0.9rem] text-text-secondary mt-2">Custom Mapbox style</p>
             </div>
 
         </section>

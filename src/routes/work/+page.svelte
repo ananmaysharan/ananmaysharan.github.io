@@ -7,9 +7,10 @@
     import ella from "#lib/assets/work/ella.mp4";
     import ellaPoster from "#lib/assets/work/ella.webp";
     import ocean from "#lib/assets/work/ocean-records/year_view.webm";
-    import { description as dojiDescription } from "./doji/overview.ts";
-    import { description as ellaDescription } from "./ella/overview.ts";
-    import { description as oceanDescription, previewVideos } from "./ocean-records/overview.ts";
+    import { description as dojiDescription, year as dojiYear } from "./doji/overview.ts";
+    import { description as ellaDescription, year as ellaYear } from "./ella/overview.ts";
+    import { description as oceanDescription, year as oceanYear, previewVideos } from "./ocean-records/overview.ts";
+    import { description as harvardDescription, year as harvardYear } from "./harvard-libraries/overview.ts";
     import harvard from "#lib/assets/work/harvard.webp";
 
     const projects = [
@@ -18,7 +19,7 @@
             accessibleLabel: "Doji",
             phoneVideo: true,
             description: dojiDescription,
-            year: "2026",
+            year: dojiYear,
             tags: [],
             img: null,
             url: "/work/doji",
@@ -27,7 +28,7 @@
         {
             title: "Ocean Records",
             description: oceanDescription,
-            year: "2025",
+            year: oceanYear,
             tags: ["Design", "Development", "Research"],
             img: ocean,
             videoSources: previewVideos,
@@ -37,7 +38,7 @@
         {
             title: "Ella",
             description: ellaDescription,
-            year: "2026",
+            year: ellaYear,
             tags: ["Brand"],
             img: ella,
             poster: ellaPoster,
@@ -46,8 +47,8 @@
         },
         {
             title: "Harvard Libraries",
-            description: "Campus library app",
-            year: "2026",
+            description: harvardDescription,
+            year: harvardYear,
             tags: ["Personal", "Development"],
             img: harvard,
             url: "/work/harvard-libraries",
@@ -59,14 +60,16 @@
     onMount(() => { mounted = true; });
 
     const selected = $derived(mounted ? getWorkFilter(page.url.searchParams.get('filter')) : 'all');
-    const visibleProjects = $derived(projects.filter(project => selected === 'all' || project.categories.includes(selected)));
+    const visibleProjects = $derived(projects.filter(project =>
+        !(project.url === '/work/doji' && workView.mode === 'feature') && (selected === 'all' || project.categories.includes(selected))
+    ));
 </script>
 
-<main class="w-full px-6 pt-4 sm:pt-6 pb-12 font-serif text-base leading-6 text-text-muted">
+<div class="font-serif text-base leading-6 text-text-muted">
     <div class="grid {workView.mode === 'grid' ? 'grid-cols-1 gap-4 md:grid-cols-2' : workView.mode === 'feature' ? 'grid-cols-1 gap-16 md:gap-24' : 'grid-cols-1 border-t border-border'}">
         {#each visibleProjects as project (project.title)}
             {@const { categories, ...card } = project}
             <Card {...card} variant={workView.mode} />
         {/each}
     </div>
-</main>
+</div>

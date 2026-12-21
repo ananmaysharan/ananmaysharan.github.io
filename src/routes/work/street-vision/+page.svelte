@@ -7,29 +7,23 @@
     import scan from "#lib/assets/work/street-vision/scan.png";
     import report from "#lib/assets/work/street-vision/report.png";
     import { MagnifyingGlassIcon, ShieldCheckIcon, ArticleIcon } from "phosphor-svelte";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
     import Insight from "#lib/components/Insight.svelte";
 
+    const credits = [
+        { label: 'Role', values: ["GenAI / Technical Lead"] },
+        { label: 'Timeline', values: ["2024 - Present"] },
+        { label: 'Skills', values: ["GenAI Architecture", "Full-Stack Development", "Design Research"] },
+        { label: 'Technologies', values: ["PydanticAI", "FastAPI", "Next.js", "Mapbox", "OSMnx"] },
+    ];
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col md:max-w-200">
-        <Overview
-            title="StreetVision"
-            img={streetvision}
-            roles={["GenAI / Technical Lead"]}
-            timeline={["2024 - Present"]}
-            technologies={["PydanticAI", "FastAPI", "Next.js", "Mapbox", "OSMnx"]}
-            skills={[
-                "GenAI Architecture",
-                "Full-Stack Development",
-                "Design Research",
-            ]}
-            showGithub={false}
-            githubLink="https://github.com/ananmaysharan/street-vision"
-            link=""
-        />
+<WorkProjectHeader title="StreetVision" year="2024–Present" {credits}>
+    <img src={streetvision} alt="StreetVision preview" class="block w-full h-auto" />
+</WorkProjectHeader>
 
+<div class="flex flex-col items-center">
+    <section class="prose w-full my-8 flex flex-col md:max-w-200">
         <section id="overview">
             <h3>Overview</h3>
             <h2>

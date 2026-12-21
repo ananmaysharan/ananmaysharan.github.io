@@ -14,16 +14,18 @@
     ] as const;
 
     const isWriting = $derived(page.route.id === '/writing' || page.route.id?.startsWith('/writing/'));
-    const isBookshelf = $derived(page.route.id === '/bookshelf');
-    const isFiles = $derived(page.route.id === '/files' || page.route.id?.startsWith('/files/') || isWriting || isBookshelf);
+    const isBits = $derived(page.route.id === '/bits');
+    const isReading = $derived(page.route.id === '/reading');
+    const isFiles = $derived(page.route.id === '/files' || page.route.id?.startsWith('/files/') || isWriting || isBits || isReading);
     const filesItems = $derived([
-        { label: 'Writing', href: resolve('/writing'), current: !isBookshelf },
-        { label: 'Bookshelf', href: resolve('/bookshelf'), current: isBookshelf },
+        { label: 'Writing', href: resolve('/writing'), current: page.route.id === '/files' || isWriting },
+        { label: 'Bits', href: resolve('/bits'), current: isBits },
+        { label: 'Reading', href: resolve('/reading'), current: isReading },
         { label: 'Setup' },
     ]);
 </script>
 
-<header class:home-header={page.route.id === '/'} class="relative flex flex-wrap items-start justify-between gap-6 px-6 py-6 bg-white font-serif text-sm leading-5 lg:block lg:min-h-24">
+<header class:home-header={page.route.id === '/'} class="sticky top-0 z-50 flex flex-wrap items-start justify-between gap-6 px-6 py-6 pointer-events-none font-serif text-sm leading-5 lg:block lg:min-h-24">
     <div class="font-serif lg:absolute lg:left-6 lg:top-6">
         <Logo />
     </div>
@@ -43,7 +45,7 @@
                 </li>
             {/each}
         </ul>
-        {#if page.route.id === '/work'}
+        {#if page.route.id === '/work' || page.route.id?.startsWith('/work/')}
             <WorkFilters />
         {:else if isFiles}
             <Subnav label="Files sections" items={filesItems} />
@@ -57,6 +59,13 @@
 </header>
 
 <style>
+    header {
+        /* Rasterize dark text first to preserve its edges on white. */
+        filter: invert(1);
+        mix-blend-mode: difference;
+    }
+
+    header :global(a) { pointer-events: auto; }
     @media (max-width: 39.999rem) {
         .home-header { padding-bottom: 0; }
     }

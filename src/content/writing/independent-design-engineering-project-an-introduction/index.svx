@@ -6,7 +6,7 @@ description: An introduction to my year-long project exploring human-computer in
 
 <script>
     import { resolve } from '$app/paths';
-    const bookshelfUrl = resolve('/bookshelf');
+    const readingUrl = resolve('/reading');
 </script>
 
 This post serves as context for the year-long project I'm working on. This is part of the Master's in Design Engineering program I'm in at the Harvard Graduate School of Design. Here's an (edited) excerpt from the program website that does a pretty good job of summarizing it:
@@ -25,7 +25,7 @@ These are kind of vague, but I'll have more clarity soon.
 
 So, what am I working on right now? I'm making demos, as well as refining a set of values or principles to inform this ongoing work -- which is slightly different in nature to a "typical" IDEP project. As of October 2026, an idea I'm exploring is pairing traditional or analog methods of interaction with computational systems. Nothing totally new, but I think modern AI systems could make this especially accessible to a wider range of people.
 
-I also started a <a href={bookshelfUrl}>bookshelf</a> of some of the books I'm reading during this research process. If you want to suggest a book, paper, resource or article you think is relevant, [email me](mailto:ananmay01@gmail.com)!
+I also started a <a href={readingUrl}>bookshelf</a> of some of the books I'm reading during this research process. If you want to suggest a book, paper, resource or article you think is relevant, [email me](mailto:ananmay01@gmail.com)!
 
 ---
 

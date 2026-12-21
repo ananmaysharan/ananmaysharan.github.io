@@ -1,4 +1,5 @@
 <script lang="ts">
+    import WorkProjectHeader from './WorkProjectHeader.svelte';
     import PhoneVideo from './PhoneVideo.svelte';
     import DojiVideos from './DojiVideos.svelte';
     import VideoPlaylist from './VideoPlaylist.svelte';
@@ -61,35 +62,19 @@
 </script>
 
 {#if variant === 'feature'}
-    <svelte:element
-        this={url ? 'a' : 'article'}
-        role={url ? 'link' : 'article'}
-        href={url || undefined}
-        aria-label={accessibleLabel}
-        onclick={url ? handleClick : undefined}
-        class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:grid-cols-[calc(50%-17rem)_minmax(0,1fr)] md:gap-8 border-t border-border pt-6 items-start no-underline text-primary focus-visible:outline focus-visible:outline-offset-4"
-    >
-        <div class="min-w-0 text-left font-serif text-base leading-6">
-            <div class="flex items-baseline justify-between gap-4">
-                <h3 class="m-0 min-w-0 font-serif font-normal italic">{title}</h3>
-                {#if year}<p class="m-0 shrink-0 text-primary">{year}</p>{/if}
-            </div>
-            <p class="mt-4 text-text-muted">{description}</p>
-        </div>
-        <div class="min-w-0">
-            {#if phoneVideo}
-                <div class="w-full py-4"><DojiVideos showSettings /></div>
-            {:else if videoSources.length}
-                <VideoPlaylist sources={videoSources} label={title} class="block w-full h-auto" />
-            {:else if !img}
-                <div class="w-full aspect-1920/1000" aria-hidden="true"></div>
-            {:else if isVideo}
-                <video src={img} {poster} aria-label={title} class="block w-full h-auto" autoplay loop muted playsinline></video>
-            {:else}
-                <img src={img} alt={title} class="block w-full h-auto" loading="lazy" />
-            {/if}
-        </div>
-    </svelte:element>
+    <WorkProjectHeader {title} {year} {description} href={url} detail={false}>
+        {#if phoneVideo}
+            <div class="w-full py-4"><DojiVideos showSettings /></div>
+        {:else if videoSources.length}
+            <VideoPlaylist sources={videoSources} label={title} class="block w-full h-auto aspect-24/13" />
+        {:else if !img}
+            <div class="w-full aspect-1920/1000" aria-hidden="true"></div>
+        {:else if isVideo}
+            <video src={img} {poster} aria-label={title} class="block w-full h-auto aspect-24/13" autoplay loop muted playsinline></video>
+        {:else}
+            <img src={img} alt={title} class="block w-full h-auto aspect-video" loading="lazy" />
+        {/if}
+    </WorkProjectHeader>
 {:else if variant === 'list'}
 <div
     role="listitem"

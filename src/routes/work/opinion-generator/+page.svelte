@@ -1,22 +1,15 @@
 <script>
     import opinion from "#lib/assets/work/splash/opinion-splash.webp";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
 
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
-        <Overview  
-            title="Opinion Generator"
-            link="https://ananmaysharan.github.io/opinion-generator/"
-            img={opinion}
-            showInfo={false}
-            roles={[]}
-            timeline={["2024"]}
-            technologies={["HTML", "CSS", "Javascript", "Github Pages"]}
-            skills={["Web Development", "UI Design", "Creative Coding"]}
-        />
+<WorkProjectHeader title="Opinion Generator" year="2024" href="https://ananmaysharan.github.io/opinion-generator/">
+    <img src={opinion} alt="Opinion Generator preview" class="block w-full h-auto" />
+</WorkProjectHeader>
 
+<div class="flex flex-col items-center">
+    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
         <section id="overview">
             <h2>Overview</h2>
 

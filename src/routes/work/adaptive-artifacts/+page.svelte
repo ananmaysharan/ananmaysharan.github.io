@@ -1,21 +1,21 @@
 <script>
     import adaptive from "#lib/assets/work/splash/adaptive-splash.webp";
-    import Overview from "#lib/components/Overview.svelte";
+    import WorkProjectHeader from "#lib/components/WorkProjectHeader.svelte";
 
+    const credits = [
+        { label: 'Role', values: ["Web Developer"] },
+        { label: 'Timeline', values: ["2023"] },
+        { label: 'Skills', values: ["Data Visualization"] },
+        { label: 'Technologies', values: ["Plotly Dash", "Python (Pandas)", "Render"] },
+    ];
 </script>
 
-<div class="flex flex-col items-center px-8">
-    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
-        <Overview  
-            title="Adaptive Artifacts"
-            link="https://adaptive-artifacts.onrender.com/"
-            img={adaptive}
-            roles={["Web Developer"]}
-            timeline={["2023"]}
-            technologies={["Plotly Dash", "Python (Pandas)", "Render"]}
-            skills={["Data Visualization"]}
-        />
+<WorkProjectHeader title="Adaptive Artifacts" year="2023" href="https://adaptive-artifacts.onrender.com/" {credits}>
+    <img src={adaptive} alt="Adaptive Artifacts preview" class="block w-full h-auto" />
+</WorkProjectHeader>
 
+<div class="flex flex-col items-center">
+    <section class="prose w-full my-8 flex flex-col gap-16 md:max-w-200">
         <section id="overview">
             <h2>Overview</h2>
 
