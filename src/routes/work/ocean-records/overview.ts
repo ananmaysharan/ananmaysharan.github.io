@@ -5,12 +5,12 @@ import monthView from '#lib/assets/work/ocean-records/month_view.webm';
 export const previewVideos = [globe, yearView, monthView];
 
 export const year = '2025';
-export const description = "Data visualization project using Google DeepMind's Perch machine learning model to detect conflict between marine and human sounds in California's Monterey Bay.";
+export const description = "Data visualization project using a machine learning model to detect auditory overlap between marine and human activity in California's Monterey Bay.";
 
 export const overview = {
     title: 'Ocean Records',
     credits: [
-        { label: 'Scope', values: ['Design', 'Web Development'] },
+        { label: 'Scope', values: ['Design Research', 'Information Design', 'Web Development'] },
         { label: 'Timeline', values: ['September 2025 - October 2025'] },
         { label: 'Collaborators', values: [{ text: 'Neha Sajja', href: 'https://nehasajja.me/' }] }
     ],
